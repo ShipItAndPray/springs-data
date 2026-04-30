@@ -1,0 +1,14 @@
+[package]
+name = "users-example"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+springs-data = { workspace = true, features = ["sqlite"] }
+sqlx = { workspace = true, features = ["sqlite", "macros"] }
+tokio = { workspace = true }
+transactional = { workspace = true, features = ["sqlite"] }
+thiserror = { workspace = true }

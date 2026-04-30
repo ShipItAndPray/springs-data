@@ -1,0 +1,28 @@
+[package]
+name = "springs-data"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Spring Data's repository pattern for Rust — sqlx-backed, derive-driven, transactional"
+readme = "../../README.md"
+
+[features]
+default = ["sqlite"]
+sqlite = ["sqlx/sqlite", "transactional/sqlite"]
+postgres = ["sqlx/postgres", "transactional/postgres", "springs-data-macros/postgres"]
+mysql = ["sqlx/mysql", "transactional/mysql"]
+
+[dependencies]
+sqlx = { workspace = true }
+async-trait = { workspace = true }
+once_cell = { workspace = true }
+thiserror = { workspace = true }
+springs-data-macros = { workspace = true }
+transactional = { workspace = true }
+
+[dev-dependencies]
+sqlx = { workspace = true, features = ["sqlite", "macros"] }
+tokio = { workspace = true }

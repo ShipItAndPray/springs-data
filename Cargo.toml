@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/springs-data",
+    "crates/springs-data-macros",
+    "examples/users",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+repository = "https://github.com/ShipItAndPray/springs-data"
+authors = ["The springs-data Authors"]
+
+[workspace.dependencies]
+springs-data = { version = "0.1.0", path = "crates/springs-data" }
+springs-data-macros = { version = "0.1.0", path = "crates/springs-data-macros" }
+
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+async-trait = "0.1"
+once_cell = "1"
+thiserror = "1"
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+
+springs = { git = "https://github.com/ShipItAndPray/springs-rs" }
+transactional = { git = "https://github.com/ShipItAndPray/transactional-rs" }
